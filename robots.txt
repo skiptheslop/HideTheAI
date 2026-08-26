@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /options.html
+
+Sitemap: https://hidetheai.com/sitemap.xml

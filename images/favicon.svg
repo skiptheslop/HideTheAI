@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="4" fill="#f5f0e6"/>
+  <text x="4" y="21" font-family="Georgia, serif" font-size="10" font-weight="700" fill="#2e2a24">H</text>
+  <rect x="12" y="11" width="16" height="11" rx="1" fill="#2e2a24" transform="rotate(-2 20 16.5)"/>
+</svg>

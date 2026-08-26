@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+
+# Prefer the custom domain for SEO and sharing previews.
+[[redirects]]
+  from = "https://hidetheai.netlify.app/*"
+  to = "https://hidetheai.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/support"
+  to = "/support.html"
+  status = 200

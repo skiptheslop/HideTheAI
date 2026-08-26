@@ -1,0 +1,19 @@
+.DS_Store
+
+# Local tooling output. This can contain machine-specific absolute paths.
+graphify-out/
+
+# Local environment and credential files.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and temporary files.
+.idea/
+*.swp
+*.tmp
+*~

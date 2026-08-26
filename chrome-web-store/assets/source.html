@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HideTheAI Chrome Web Store assets</title>
+    <style>
+      :root {
+        --paper: #faf5eb;
+        --paper-2: #eee6d8;
+        --ink: #211b16;
+        --muted: #655d55;
+        --line: #bdb2a3;
+        --stamp: #d93616;
+        --panel: #11151d;
+        --panel-2: #1d2430;
+        --panel-line: #343d4c;
+        --panel-text: #f2f4f8;
+        --panel-muted: #aab2c0;
+        --blue: #7ea8ff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .asset {
+        display: none;
+        width: 100vw;
+        height: 100vh;
+      }
+
+      body[data-asset="promo"] .promo,
+      body[data-asset="marquee"] .marquee,
+      body[data-asset="search"] .search,
+      body[data-asset="settings"] .settings,
+      body[data-asset="search-modes"] .search-modes,
+      body[data-asset="result-filters"] .result-filters {
+        display: flex;
+      }
+
+      .wordmark {
+        display: flex;
+        align-items: center;
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+      }
+
+      .wordmark span:last-child {
+        margin-left: 2px;
+        padding: 3px 4px;
+        background: var(--ink);
+        color: var(--paper);
+        letter-spacing: -0.04em;
+      }
+
+      .promo {
+        position: relative;
+        align-items: center;
+        gap: 24px;
+        padding: 30px;
+      }
+
+      .promo img {
+        width: 92px;
+        height: 92px;
+        flex: 0 0 auto;
+      }
+
+      .promo-copy {
+        display: grid;
+        gap: 14px;
+      }
+
+      .promo h1 {
+        max-width: 260px;
+        margin: 0;
+        font-size: 38px;
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+      }
+
+      .promo p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .marquee {
+        position: relative;
+        align-items: center;
+        justify-content: center;
+        gap: 70px;
+        padding: 54px 110px;
+        background: var(--panel);
+        color: var(--panel-text);
+      }
+
+      .marquee img {
+        width: 270px;
+        height: 270px;
+      }
+
+      .marquee-copy {
+        display: grid;
+        gap: 22px;
+      }
+
+      .marquee .wordmark {
+        font-size: 30px;
+      }
+
+      .marquee .wordmark span:last-child {
+        background: var(--panel-text);
+        color: var(--panel);
+      }
+
+      .marquee h1 {
+        max-width: 690px;
+        margin: 0;
+        font-size: 72px;
+        line-height: 0.95;
+        letter-spacing: -0.06em;
+      }
+
+      .marquee p {
+        margin: 0;
+        color: var(--panel-muted);
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      .search,
+      .settings {
+        position: relative;
+        align-items: center;
+        justify-content: space-between;
+        gap: 70px;
+        padding: 58px 70px;
+      }
+
+      .screenshot-copy {
+        display: grid;
+        align-self: stretch;
+        align-content: space-between;
+        width: 390px;
+        padding: 8px 0 12px;
+      }
+
+      .screenshot-copy h1 {
+        margin: 0;
+        font-size: 68px;
+        line-height: 0.95;
+        letter-spacing: -0.07em;
+      }
+
+      .screenshot-copy p {
+        max-width: 360px;
+        margin: 24px 0 0;
+        color: var(--muted);
+        font-size: 23px;
+        line-height: 1.35;
+      }
+
+      .feature-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .feature-list span {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .feature-list span::before {
+        width: 11px;
+        height: 11px;
+        background: var(--stamp);
+        content: "";
+      }
+
+      .google-window {
+        width: 690px;
+        min-height: 600px;
+        overflow: hidden;
+        background: #fff;
+        transform: rotate(1deg);
+      }
+
+      .google-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 62px;
+        padding: 0 22px;
+        border-bottom: 1px solid #d8d8d8;
+      }
+
+      .google-g {
+        color: #4285f4;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .query {
+        flex: 1;
+        padding: 12px 20px;
+        background: #f7f7f7;
+        border: 1px solid #d7d7d7;
+        border-radius: 30px;
+        color: #333;
+        font-size: 15px;
+      }
+
+      .results {
+        display: grid;
+        gap: 22px;
+        padding: 28px 34px 34px;
+      }
+
+      .result {
+        position: relative;
+        display: grid;
+        gap: 7px;
+        padding: 12px;
+      }
+
+      .result.overview,
+      .result.blocked {
+        color: #777;
+        border: 1px solid #ddd;
+      }
+
+      .result-title {
+        color: #2b5db9;
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      .result cite {
+        color: #377c45;
+        font-size: 13px;
+        font-style: normal;
+      }
+
+      .result p {
+        margin: 0;
+        color: #555;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .stamp {
+        position: absolute;
+        top: 16px;
+        right: 18px;
+        padding: 5px 10px;
+        color: var(--stamp);
+        border: 2px solid var(--stamp);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transform: rotate(-6deg);
+      }
+
+      .settings {
+        background: var(--paper);
+      }
+
+      .popup {
+        width: 430px;
+        height: 680px;
+        overflow: hidden;
+        padding: 24px;
+        background: var(--panel);
+        color: var(--panel-text);
+      }
+
+      .popup .eyebrow {
+        margin: 0 0 8px;
+        color: var(--blue);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .popup h2 {
+        margin: 0;
+        font-size: 25px;
+        letter-spacing: -0.04em;
+      }
+
+      .popup .intro {
+        margin: 8px 0 18px;
+        color: var(--panel-muted);
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .popup-section {
+        display: grid;
+        gap: 9px;
+        padding: 15px 0;
+        border-top: 1px solid var(--panel-line);
+      }
+
+      .popup-section h3 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .option {
+        display: flex;
+        gap: 11px;
+        align-items: flex-start;
+        padding: 11px;
+        border-radius: 9px;
+      }
+
+      .option.selected {
+        background: var(--panel-2);
+        border: 1px solid var(--panel-line);
+      }
+
+      .control {
+        width: 16px;
+        height: 16px;
+        flex: 0 0 auto;
+        margin-top: 2px;
+        border: 2px solid #687181;
+        border-radius: 50%;
+      }
+
+      .control.checked {
+        background: var(--blue);
+        border-color: var(--blue);
+        box-shadow: inset 0 0 0 4px var(--panel-2);
+      }
+
+      .control.square {
+        border-radius: 3px;
+      }
+
+      .option strong {
+        display: block;
+        font-size: 13px;
+      }
+
+      .option small {
+        display: block;
+        margin-top: 3px;
+        color: var(--panel-muted);
+        font-size: 11px;
+        line-height: 1.35;
+      }
+
+      .settings .screenshot-copy {
+        width: 520px;
+      }
+
+      .settings .screenshot-copy h1 {
+        font-size: 64px;
+      }
+
+      .search-modes,
+      .result-filters {
+        position: relative;
+        align-items: center;
+        justify-content: space-between;
+        gap: 54px;
+        padding: 48px 64px;
+        background: var(--paper);
+      }
+
+      .actual-copy {
+        display: grid;
+        align-content: center;
+        gap: 24px;
+        width: 590px;
+      }
+
+      .actual-copy h1 {
+        margin: 0;
+        font-size: 62px;
+        line-height: 0.95;
+        letter-spacing: -0.065em;
+      }
+
+      .actual-copy > p {
+        max-width: 540px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 22px;
+        line-height: 1.4;
+      }
+
+      .actual-frame {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 510px;
+        height: 704px;
+        overflow: hidden;
+        background: var(--panel);
+        border: 1px solid var(--panel-line);
+      }
+
+      .actual-frame img {
+        display: block;
+        width: auto;
+        height: 100%;
+      }
+    </style>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const asset = new URLSearchParams(window.location.search).get("asset") || "promo";
+        document.body.dataset.asset = asset;
+
+        if (asset !== "promo" && window.innerWidth < 1280) {
+          const canvas = document.querySelector(`.${asset}`);
+          const scale = window.innerWidth / 1280;
+          canvas.style.width = "1280px";
+          canvas.style.height = "800px";
+          canvas.style.transform = `scale(${scale})`;
+          canvas.style.transformOrigin = "top left";
+        }
+      });
+    </script>
+  </head>
+  <body>
+    <main class="asset promo" aria-label="HideTheAI promotional tile">
+      <img src="../../images/icon-128.png" alt="">
+      <div class="promo-copy">
+        <div class="wordmark"><span>HideThe</span><span>AI</span></div>
+        <h1>Search without the slop.</h1>
+        <p>Google results, minus the AI.</p>
+      </div>
+    </main>
+
+    <main class="asset marquee" aria-label="HideTheAI marquee promotional image">
+      <img src="../../images/icon-128.png" alt="">
+      <div class="marquee-copy">
+        <div class="wordmark"><span>HideThe</span><span>AI</span></div>
+        <h1>Search without the AI.</h1>
+        <p>Cleaner Google results. Fewer AI sites. No tracking.</p>
+      </div>
+    </main>
+
+    <main class="asset search-modes" aria-label="HideTheAI search mode screenshot">
+      <section class="actual-copy">
+        <div class="wordmark"><span>HideThe</span><span>AI</span></div>
+        <h1>Choose how Google loads.</h1>
+        <p>Reduce AI Overviews with <code>-ai</code>, use Google's Classic Web results, or leave searches unchanged.</p>
+        <div class="feature-list">
+          <span>Three search modes</span>
+          <span>Change modes from the toolbar</span>
+          <span>No account or tracking</span>
+        </div>
+      </section>
+      <figure class="actual-frame">
+        <img src="../../images/HideTheAI screenshot 1.png" alt="HideTheAI search mode settings">
+      </figure>
+    </main>
+
+    <main class="asset result-filters" aria-label="HideTheAI result filter screenshot">
+      <section class="actual-copy">
+        <div class="wordmark"><span>HideThe</span><span>AI</span></div>
+        <h1>Block the AI sites you choose.</h1>
+        <p>Hide AI tools, generated-article farms, artist-replacement services, and more than 1,100 AI-related domains.</p>
+        <div class="feature-list">
+          <span>Seven filter categories</span>
+          <span>Custom blocked domains</span>
+          <span>Processed locally in Chrome</span>
+        </div>
+      </section>
+      <figure class="actual-frame">
+        <img src="../../images/HideTheAI screenshot 2.png" alt="HideTheAI result filter settings">
+      </figure>
+    </main>
+
+    <main class="asset search" aria-label="HideTheAI search filtering screenshot">
+      <section class="screenshot-copy">
+        <div class="wordmark"><span>HideThe</span><span>AI</span></div>
+        <div>
+          <h1>Hide the AI.<br>Keep the web.</h1>
+          <p>Reduce AI Overviews and remove enabled AI-site categories from Google results.</p>
+          <div class="feature-list">
+            <span>Normal Google + <code>-ai</code></span>
+            <span>Classic Web mode</span>
+            <span>Custom blocked domains</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="google-window" aria-label="Illustration of filtered Google results">
+        <div class="google-bar">
+          <span class="google-g">G</span>
+          <span class="query">best studio monitors -ai</span>
+        </div>
+        <div class="results">
+          <article class="result overview">
+            <strong>AI Overview</strong>
+            <p>An automatically generated summary would normally appear here.</p>
+            <span class="stamp">Reduced</span>
+          </article>
+          <article class="result">
+            <cite>soundonsound.com</cite>
+            <span class="result-title">Studio monitors: an honest buyer's guide</span>
+            <p>Independent testing, measurements, and advice from experienced audio engineers.</p>
+          </article>
+          <article class="result blocked">
+            <cite>chatgpt.com</cite>
+            <span class="result-title">AI-generated studio monitor recommendations</span>
+            <p>This result matches an enabled HideTheAI filter category.</p>
+            <span class="stamp">Blocked</span>
+          </article>
+          <article class="result">
+            <cite>gearspace.com</cite>
+            <span class="result-title">Which nearfields still hold up after ten years?</span>
+            <p>A long-running discussion with working engineers and studio owners.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <main class="asset settings" aria-label="HideTheAI settings screenshot">
+      <section class="popup" aria-label="HideTheAI toolbar settings">
+        <p class="eyebrow">HideTheAI</p>
+        <h2>Search without the AI.</h2>
+        <p class="intro">Choose how Google should load, then keep the AI-site blocklist set to what you want hidden.</p>
+
+        <div class="popup-section">
+          <h3>Search mode</h3>
+          <div class="option selected">
+            <span class="control checked"></span>
+            <span><strong>Normal Google + -ai</strong><small>Keeps familiar Google modules and reduces AI Overviews.</small></span>
+          </div>
+          <div class="option">
+            <span class="control"></span>
+            <span><strong>Classic Web</strong><small>Uses Google's plain Web results view.</small></span>
+          </div>
+          <div class="option">
+            <span class="control"></span>
+            <span><strong>Normal Google</strong><small>Leaves the search query unchanged.</small></span>
+          </div>
+        </div>
+
+        <div class="popup-section">
+          <h3>On-site asset filtering</h3>
+          <div class="option">
+            <span class="control square checked"></span>
+            <span><strong>Hide AI assets on supported sites</strong><small>Uses native filters and visible AI labels.</small></span>
+          </div>
+        </div>
+
+        <div class="popup-section">
+          <h3>Search result hiding</h3>
+          <div class="option">
+            <span class="control square checked"></span>
+            <span><strong>Enable search result hiding</strong><small>Fine-tune categories and custom domains.</small></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="screenshot-copy">
+        <div class="wordmark"><span>HideThe</span><span>AI</span></div>
+        <div>
+          <h1>Your filters.<br>Your choice.</h1>
+          <p>Search rewriting, result hiding, and on-site media filtering can be controlled independently.</p>
+          <div class="feature-list">
+            <span>Three search modes</span>
+            <span>Seven configurable categories</span>
+            <span>Your own blocked domains</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>HideTheAI Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="header">
+        <p class="eyebrow">HideTheAI</p>
+        <h1>Search without the AI.</h1>
+        <p class="intro">
+          Choose how Google should load, then keep the AI-site blocklist set to
+          what you want hidden.
+        </p>
+      </header>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <form id="settings-form">
+        <section class="section">
+          <div class="section-heading">
+            <h2>Search mode</h2>
+            <p>Controls how searches are rewritten before Google loads results.</p>
+          </div>
+
+          <fieldset class="mode-group">
+            <legend class="visually-hidden">Search mode</legend>
+
+            <label class="mode-option">
+              <input type="radio" name="search-mode" value="normal-minus-ai" checked>
+              <span>
+                <strong>Normal Google + <code>-ai</code></strong>
+                <small>Keeps all Google modules and uses <code>-ai</code> to reduce AI Overviews.</small>
+              </span>
+            </label>
+
+            <label class="mode-option">
+              <input type="radio" name="search-mode" value="web">
+              <span>
+                <strong>Classic Web</strong>
+                <small>Uses <code>udm=14</code>. Most reliable for avoiding AI Overviews, but may not show all Google modules.</small>
+              </span>
+            </label>
+
+            <label class="mode-option">
+              <input type="radio" name="search-mode" value="normal">
+              <span>
+                <strong>Normal Google</strong>
+                <small>Does not rewrite the search mode or query.</small>
+              </span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>On-site asset filtering</h2>
+            <p>Applies non-AI filters on supported stock, asset, and art sites.</p>
+          </div>
+
+          <label class="toggle">
+            <input id="filter-assets-on-sites" type="checkbox" checked>
+            <span>
+              <strong>On supported asset sites: hide AI assets</strong>
+              <small>Uses native AI filters where possible and hides AI-labeled assets.</small>
+            </span>
+          </label>
+        </section>
+
+        <section class="section">
+          <div class="section-heading">
+            <h2>Search result hiding</h2>
+            <p>Controls whether category filters and custom domains hide Google results.</p>
+          </div>
+
+          <label class="toggle">
+            <input id="block-listed-sites" type="checkbox" checked>
+            <span>
+              <strong>Enable search result hiding</strong>
+              <small>Turns all result-hiding on or off. Fine-tune what it hides with the options below.</small>
+            </span>
+          </label>
+
+          <div class="dependent-settings" id="result-hiding-settings">
+            <div class="subsection-heading">
+              <h3>Specific results to hide</h3>
+              <p>Choose which Google results to hide.</p>
+            </div>
+
+            <fieldset class="category-group">
+              <legend class="visually-hidden">Specific results to hide</legend>
+              <div class="category-list" id="filter-categories"></div>
+            </fieldset>
+
+            <details class="custom-domains">
+              <summary>
+                <span>
+                  <strong>Custom domains</strong>
+                  <small>Hidden in addition to enabled categories.</small>
+                </span>
+                <span id="blocked-sites-count"></span>
+              </summary>
+
+              <textarea
+                id="blocked-sites"
+                rows="9"
+                spellcheck="false"
+                aria-label="Custom domains"
+                aria-describedby="blocked-sites-help"
+                placeholder="example.com&#10;another-site.org"
+              ></textarea>
+              <p id="blocked-sites-help" class="helper-text">
+                Add one domain per line. URLs and <code>*.example.com</code> are accepted.
+              </p>
+
+              <div class="actions">
+                <button id="save-blocklist" type="button">Save domains</button>
+                <button id="reset-blocklist" type="button" class="secondary">Clear custom domains</button>
+              </div>
+            </details>
+          </div>
+        </section>
+      </form>
+
+      <a class="submit-link" href="https://hidetheai.com/#submit" target="_blank" rel="noopener">
+        Submit a site for blocklist review
+      </a>
+      <a class="submit-link" href="https://hidetheai.com/privacy.html" target="_blank" rel="noopener">
+        Privacy policy
+      </a>
+    </main>
+
+    <script src="ai-image-blocklist.js"></script>
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
