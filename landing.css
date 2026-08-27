@@ -211,7 +211,7 @@ code {
 
 .masthead-nav {
   display: flex;
-  gap: 1.5rem;
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
   margin-left: auto;
   font-size: var(--step--1);
   font-weight: 600;
@@ -226,6 +226,18 @@ code {
 
 .masthead-nav a:hover {
   border-color: var(--stamp);
+}
+
+.masthead-nav .nav-companion,
+.masthead-nav-panel .nav-companion {
+  color: var(--stamp-deep);
+}
+
+.nav-companion::after {
+  content: " ↗";
+  position: relative;
+  top: -0.08em;
+  font-size: 0.78em;
 }
 
 .masthead-cta {
@@ -1007,6 +1019,10 @@ body:has(.legal-page) {
 
 .footer-nav a:hover {
   border-color: var(--stamp);
+}
+
+.footer-nav .nav-companion {
+  color: var(--stamp-on-dark);
 }
 
 .footer-coffee {
